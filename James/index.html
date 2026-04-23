@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>India License Plate Recognition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-gradient"></div>
+    <main class="container">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Image Processing + Computer Vision</p>
+          <h1>Indian License Plate Detection & Recognition</h1>
+          <p class="hero-subtitle">
+            Upload a vehicle photo to detect and read Indian number plates
+            using browser-based OCR.
+          </p>
+        </div>
+      </header>
+
+      <section class="metrics-grid">
+        <article class="metric-card">
+          <p class="metric-label">Plates Detected</p>
+          <p class="metric-value" id="metric-plates">0</p>
+        </article>
+        <article class="metric-card">
+          <p class="metric-label">OCR Confidence</p>
+          <p class="metric-value" id="metric-confidence">--</p>
+        </article>
+        <article class="metric-card">
+          <p class="metric-label">Process Time</p>
+          <p class="metric-value" id="metric-time">--</p>
+        </article>
+        <article class="metric-card">
+          <p class="metric-label">Last Plate</p>
+          <p class="metric-value plate-metric" id="metric-last-plate">--</p>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="upload-area" id="upload-area">
+          <input
+            type="file"
+            id="image-upload"
+            accept="image/png, image/jpeg, image/jpg, image/webp"
+          />
+          <div class="upload-content">
+            <p class="upload-title">Drop image here or click to upload</p>
+            <p class="upload-subtitle">Supports JPG, PNG, and WEBP</p>
+          </div>
+        </div>
+
+        <div class="preview-grid">
+          <div class="preview-card">
+            <h3>Uploaded Image</h3>
+            <div class="image-box">
+              <img id="preview-image" alt="Upload preview" />
+              <p id="preview-placeholder">No image selected</p>
+            </div>
+          </div>
+
+          <div class="preview-card">
+            <h3>Recognition Output</h3>
+            <div class="results" id="results">
+              <p class="hint">
+                Upload a clear front/back vehicle image for better recognition.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
